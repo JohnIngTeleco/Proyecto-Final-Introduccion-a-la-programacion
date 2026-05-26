@@ -1,0 +1,439 @@
+/* =============================================
+   INSUCLICK - Estilos Globales
+   Proyecto Universitario - Primer Semestre
+   Colores basados en la identidad de la marca
+   ============================================= */
+
+/* --- Variables de color de InsuClick --- */
+:root {
+  --azul-insu: #1a7fd4;       /* Azul principal del logo */
+  --verde-insu: #5dbf2e;      /* Verde principal del logo */
+  --azul-oscuro: #0f5a99;     /* Azul oscuro para hover */
+  --verde-oscuro: #3d8a1e;    /* Verde oscuro para hover */
+  --gris-claro: #f4f6f8;      /* Fondo secciones alternas */
+  --gris-texto: #555555;      /* Texto secundario */
+  --blanco: #ffffff;
+  --sombra: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Reset y base --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  background-color: var(--blanco);
+}
+
+.recuadro{
+    width: 1000px;
+    height: 1000px;
+    padding: 20px;
+    border: 3px dashed rgb(231, 133, 133);
+    border-radius: 15px;
+    margin: 10px auto;
+    background-color: rgb(232, 230, 230);
+    overflow: auto;
+}
+
+/* =============================================
+   NAVBAR - Barra de navegación
+   ============================================= */
+.navbar-insu {
+  background: linear-gradient(135deg, var(--azul-insu), var(--azul-oscuro));
+  box-shadow: 0 2px 15px rgba(0,0,0,0.2);
+  padding: 10px 0;
+}
+
+/* Logo en la navbar */
+.navbar-brand img {
+  height: 45px;
+  transition: transform 0.3s ease;
+}
+
+.navbar-brand img:hover {
+  transform: scale(1.05);
+}
+
+/* Links del menú */
+.navbar-insu .nav-link {
+  color: var(--blanco) !important;
+  font-weight: 500;
+  padding: 8px 15px !important;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-insu .nav-link:hover,
+.navbar-insu .nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: var(--blanco) !important;
+}
+
+/* Botón del menú en móvil (hamburguesa) */
+.navbar-toggler {
+  border-color: rgba(255,255,255,0.5) !important;
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* =============================================
+   HERO SECTION - Sección principal
+   ============================================= */
+.hero-section {
+  min-height: 90vh;
+  background: linear-gradient(rgba(10, 50, 100, 0.65), rgba(10, 80, 50, 0.55)),
+              url('../img/banner.png') center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--blanco);
+  padding: 80px 20px;
+}
+
+.hero-section h1 {
+  font-size: 3.2rem;
+  font-weight: 700;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  margin-bottom: 20px;
+}
+
+.hero-section p {
+  font-size: 1.3rem;
+  max-width: 700px;
+  margin: 0 auto 30px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+
+/* Botón principal verde */
+.btn-insu-verde {
+  background: linear-gradient(135deg, var(--verde-insu), var(--verde-oscuro));
+  color: var(--blanco);
+  border: none;
+  padding: 14px 40px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(93, 191, 46, 0.4);
+}
+
+.btn-insu-verde:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(93, 191, 46, 0.5);
+  color: var(--blanco);
+}
+
+/* Botón secundario azul */
+.btn-insu-azul {
+  background: linear-gradient(135deg, var(--azul-insu), var(--azul-oscuro));
+  color: var(--blanco);
+  border: none;
+  padding: 10px 28px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 15px rgba(26, 127, 212, 0.4);
+}
+
+.btn-insu-azul:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(26, 127, 212, 0.5);
+  color: var(--blanco);
+}
+
+/* =============================================
+   SECCIONES GENERALES
+   ============================================= */
+.seccion-titulo {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.seccion-titulo h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--azul-insu);
+  position: relative;
+  display: inline-block;
+  padding-bottom: 15px;
+}
+
+/* Línea decorativa debajo del título */
+.seccion-titulo h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(to right, var(--azul-insu), var(--verde-insu));
+  border-radius: 2px;
+}
+
+.seccion-titulo p {
+  color: var(--gris-texto);
+  font-size: 1.05rem;
+  margin-top: 15px;
+}
+
+/* Sección con fondo gris alternado */
+.seccion-gris {
+  background-color: var(--gris-claro);
+}
+
+/* =============================================
+   CARDS - Tarjetas de productos/servicios
+   ============================================= */
+.card-insu {
+  border: none;
+  border-radius: 15px;
+  box-shadow: var(--sombra);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  height: 100%;
+}
+
+.card-insu:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* Imagen de la card */
+.card-insu .card-img-top {
+  height: 220px;
+  object-fit: contain;
+  padding: 20px;
+  background-color: var(--gris-claro);
+}
+
+/* Encabezado de color en la card */
+.card-header-insu {
+  background: linear-gradient(135deg, var(--azul-insu), var(--verde-insu));
+  color: var(--blanco);
+  padding: 15px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Icono decorativo en cards de servicios */
+.icono-servicio {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+/* =============================================
+   CARRUSEL
+   ============================================= */
+.carousel-insu .carousel-item img {
+  max-height: 450px;
+  object-fit: contain;
+  background-color: var(--gris-claro);
+}
+
+.carousel-insu .carousel-caption {
+  background: rgba(0,0,0,0.5);
+  border-radius: 10px;
+  padding: 15px 20px;
+}
+
+/* Controles del carrusel */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: rgba(26, 127, 212, 0.7);
+  border-radius: 50%;
+  padding: 20px;
+}
+
+/* =============================================
+   FOOTER - Pie de página
+   ============================================= */
+footer {
+  background: linear-gradient(135deg, #0d3d6e, #0f5a40);
+  color: var(--blanco);
+  padding: 50px 0 20px;
+}
+
+footer h5 {
+  color: var(--verde-insu);
+  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+footer p, footer a {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 2;
+}
+
+footer a:hover {
+  color: var(--verde-insu);
+}
+
+.footer-logo img {
+  height: 55px;
+  margin-bottom: 15px;
+}
+
+/* Iconos de redes sociales en footer */
+.redes-sociales img {
+  width: 36px;
+  height: 36px;
+  margin-right: 10px;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+  object-fit: contain;
+}
+
+.redes-sociales img:hover {
+  transform: scale(1.2);
+}
+
+/* Línea divisoria del footer */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 20px;
+  margin-top: 30px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+}
+
+/* =============================================
+   FORMULARIOS
+   ============================================= */
+.form-insu .form-control,
+.form-insu .form-select {
+  border: 2px solid #dee2e6;
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-insu .form-control:focus,
+.form-insu .form-select:focus {
+  border-color: var(--azul-insu);
+  box-shadow: 0 0 0 3px rgba(26, 127, 212, 0.15);
+}
+
+.form-insu label {
+  font-weight: 600;
+  color: var(--azul-oscuro);
+  margin-bottom: 6px;
+}
+
+/* =============================================
+   TABLA CRUD
+   ============================================= */
+.tabla-insu {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.tabla-insu thead {
+  background: linear-gradient(135deg, var(--azul-insu), var(--azul-oscuro));
+  color: var(--blanco);
+}
+
+.tabla-insu tbody tr:hover {
+  background-color: rgba(26, 127, 212, 0.05);
+}
+
+/* =============================================
+   PÁGINA INTEGRANTES
+   ============================================= */
+.card-integrante {
+  border: none;
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  text-align: center;
+  padding: 30px 20px;
+  transition: transform 0.3s ease;
+}
+
+.card-integrante:hover {
+  transform: translateY(-10px);
+}
+
+.card-integrante img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--azul-insu);
+  margin-bottom: 15px;
+}
+
+.badge-rol {
+  background: linear-gradient(135deg, var(--azul-insu), var(--verde-insu));
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* =============================================
+   PÁGINA BASE DE DATOS
+   ============================================= */
+.codigo-sql {
+  background-color: #1e1e2e;
+  color: #a6e3a1;
+  border-radius: 12px;
+  padding: 25px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  overflow-x: auto;
+  box-shadow: var(--sombra);
+}
+
+.codigo-sql .sql-keyword { color: #89b4fa; font-weight: bold; }
+.codigo-sql .sql-string  { color: #f9e2af; }
+.codigo-sql .sql-comment { color: #6c7086; font-style: italic; }
+
+/* =============================================
+   RESPONSIVE - Ajustes para móvil
+   ============================================= */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .hero-section p {
+    font-size: 1rem;
+  }
+
+  .seccion-titulo h2 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    min-height: 70vh;
+    padding: 60px 15px;
+  }
+
+  .hero-section h1 {
+    font-size: 1.6rem;
+  }
+}

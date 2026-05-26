@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsuClick - Integrantes</title>
+  <link rel="icon" href="../img/favicon.png" type="image/jpeg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* Avatar generado con iniciales cuando no hay foto */
+    .avatar-iniciales {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+      margin: 0 auto 15px;
+      border: 4px solid var(--azul-insu);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-insu sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html"><img src="../img/logo.png" alt="InsuClick Logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-fill"></i> Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="productos.html"><i class="bi bi-grid-fill"></i> Productos</a></li>
+          <li class="nav-item"><a class="nav-link" href="crud.html"><i class="bi bi-table"></i> CRUD</a></li>
+          <li class="nav-item"><a class="nav-link" href="basedatos.html"><i class="bi bi-database-fill"></i> Base de Datos</a></li>
+          <li class="nav-item"><a class="nav-link" href="logica.html"><i class="bi bi-code-slash"></i> Lógica</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="bi bi-envelope-fill"></i> Contacto</a></li>
+          <li class="nav-item"><a class="nav-link active" href="integrantes.html"><i class="bi bi-people-fill"></i> Integrantes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO -->
+  <div style="background: linear-gradient(135deg, var(--azul-insu), var(--verde-insu)); color:white; padding: 60px 0; text-align:center;">
+    <div class="container">
+      <h1 class="fw-bold"><i class="bi bi-people-fill me-3"></i>Integrantes del proyecto</h1>
+      <p class="opacity-75 fs-5">Los estudiantes detrás del proyecto InsuClick</p>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center">
+          <li class="breadcrumb-item"><a href="../index.html" style="color:rgba(255,255,255,0.8);">Inicio</a></li>
+          <li class="breadcrumb-item active text-white">Integrantes</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <section class="py-5">
+    <div class="container">
+
+      <!-- INFORMACIÓN DEL PROYECTO -->
+      <div class="seccion-titulo">
+        <h2>Equipo InsuClick</h2>
+      </div>
+
+      <!-- Card del proyecto académico -->
+      <div class="card border-0 shadow-sm rounded-4 p-4 mb-5" style="background: linear-gradient(135deg, rgba(26,127,212,0.05), rgba(93,191,46,0.05));">
+        <div class="row align-items-center g-3">
+          <div class="col-md-2 text-center">
+            <img src="../img/logo.png" alt="InsuClick" style="height:70px;">
+          </div>
+          <div class="col-md-10">
+            <h5 class="fw-bold mb-1" style="color:var(--azul-insu);">Proyecto: InsuClick</h5>
+            <p class="text-muted mb-1">
+              <i class="bi bi-book me-2"></i>Materia: Introducción a la Programación
+            </p>
+            <p class="text-muted mb-1">
+              <i class="bi bi-calendar me-2"></i>Período: Semestre 1 - 2026
+            </p>
+            <p class="text-muted mb-0">
+              <i class="bi bi-mortarboard me-2"></i>Técnico: Desarrollo de Software
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARDS DE INTEGRANTES -->
+
+      <div class="row g-4 justify-content-center">
+
+        <!-- INTEGRANTE 1 - Líder del proyecto -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card-integrante card">
+            <div class="avatar-iniciales"
+                 style="background: linear-gradient(135deg, var(--azul-insu), var(--azul-oscuro));">
+              MO
+            </div>
+            <h5 class="fw-bold" style="color:var(--azul-insu);">Mario Ospina</h5>
+            <span class="badge-rol mb-3">Líder del Proyecto</span> 
+          </div>
+        </div>
+
+        <!-- INTEGRANTE 2 - Desarrollador -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card-integrante card">
+            <div class="avatar-iniciales"
+                 style="background: linear-gradient(135deg, var(--verde-insu), var(--verde-oscuro));">
+              JH
+            </div>
+            <h5 class="fw-bold" style="color:var(--azul-insu);">John Hernández</h5>
+            <span class="badge-rol mb-3">Líder del Proyecto</span>
+          </div>
+        </div>
+      </div>
+     
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="footer-logo"><img src="../img/logo1.png" alt="InsuClick"></div>
+          <p>Tu marketplace confiable de insumos médicos</p>
+          <div class="redes-sociales mt-3">
+            <a href="#"><img src="../img/facebook.jpeg" alt="Facebook"></a>
+            <a href="#"><img src="../img/instagram (2).png" alt="Instagram"></a>
+            <a href="#"><img src="../img/WhatsApp_icon.png" alt="WhatsApp"></a>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <h5>Contáctanos</h5>
+          <p><i class="bi bi-envelope-fill me-2" style="color:var(--verde-insu);"></i>marioospina@cesde.net</p>
+          <p><i class="bi bi-envelope-fill me-2" style="color:var(--verde-insu);"></i>johnhernandez@cesde.net</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 InsuClick – Todos los derechos reservados - Proyecto universitario.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InsuClick - CRUD Productos</title>
+  <link rel="icon" href="../img/favicon.png" type="image/jpeg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-insu sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html"><img src="../img/logo.png" alt="InsuClick Logo"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-fill"></i> Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="productos.html"><i class="bi bi-grid-fill"></i> Productos</a></li>
+          <li class="nav-item"><a class="nav-link active" href="crud.html"><i class="bi bi-table"></i> CRUD</a></li>
+          <li class="nav-item"><a class="nav-link" href="basedatos.html"><i class="bi bi-database-fill"></i> Base de Datos</a></li>
+          <li class="nav-item"><a class="nav-link" href="logica.html"><i class="bi bi-code-slash"></i> Lógica</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html"><i class="bi bi-envelope-fill"></i> Contacto</a></li>
+          <li class="nav-item"><a class="nav-link" href="integrantes.html"><i class="bi bi-people-fill"></i> Integrantes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ENCABEZADO -->
+  <div style="background: linear-gradient(135deg, var(--azul-insu), var(--azul-oscuro)); color:white; padding: 60px 0; text-align:center;">
+    <div class="container">
+      <h1 class="fw-bold"><i class="bi bi-table me-3"></i>CRUD de Productos</h1>
+      <p class="opacity-75 fs-5">Crear, Leer, Actualizar y Eliminar registros</p>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center">
+          <li class="breadcrumb-item"><a href="../index.html" style="color:rgba(255,255,255,0.8);">Inicio</a></li>
+          <li class="breadcrumb-item active text-white">CRUD</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <section class="py-5">
+    <div class="container">
+
+      <!-- EXPLICACIÓN DEL CRUD -->
+      <div class="alert" style="background: rgba(26,127,212,0.08); border-left: 5px solid var(--azul-insu); border-radius:10px;" role="alert">
+        <h5 class="mb-1"><i class="bi bi-info-circle-fill me-2" style="color:var(--azul-insu);"></i>¿Qué es un CRUD?</h5>
+        <p class="mb-0 text-muted">
+          CRUD son las 4 operaciones básicas sobre una base de datos:
+          <strong>C</strong>rear (Create), <strong>L</strong>eer (Read),
+          <strong>A</strong>ctualizar (Update) y <strong>E</strong>liminar (Delete).
+          Esta página simula esas operaciones con un formulario y una tabla, sin backend real.
+        </p>
+      </div>
+
+      <div class="row g-4 mt-2">
+
+        <!-- FORMULARIO CREAR / EDITAR -->
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm rounded-4 p-4 form-insu">
+            <!-- Título dinámico del formulario -->
+            <h5 class="fw-bold mb-4" id="tituloFormulario" style="color:var(--azul-insu);">
+              <i class="bi bi-plus-circle-fill me-2"></i>Registrar Producto
+            </h5>
+
+            <!-- FORMULARIO Bootstrap -->
+            <div class="mb-3">
+              <label for="nombreProducto" class="form-label">Nombre del Producto</label>
+              <input type="text" class="form-control" id="nombreProducto"
+                     placeholder="Ej: Guantes de Nitrilo" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="categoriaProducto" class="form-label">Categoría</label>
+              <select class="form-select" id="categoriaProducto">
+                <option value="">-- Seleccionar --</option>
+                <option>Protección personal</option>
+                <option>Movilidad</option>
+                <option>Diagnóstico</option>
+                <option>Curación</option>
+                <option>Otro</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="precioProducto" class="form-label">Precio (COP $)</label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input type="number" class="form-control" id="precioProducto"
+                       placeholder="45000" min="0">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="stockProducto" class="form-label">Stock disponible</label>
+              <input type="number" class="form-control" id="stockProducto"
+                     placeholder="100" min="0">
+            </div>
+
+            <div class="mb-4">
+              <label for="descripcionProducto" class="form-label">Descripción</label>
+              <textarea class="form-control" id="descripcionProducto" rows="3"
+                        placeholder="Describe el producto brevemente..."></textarea>
+            </div>
+
+            <!-- Botones de acción del formulario -->
+            <div class="d-flex gap-2">
+              <!-- Botón CREAR (verde) -->
+              <button class="btn w-100 fw-bold text-white" id="btnGuardar"
+                      style="background:var(--verde-insu); border-radius:10px;"
+                      onclick="guardarProducto()">
+                <i class="bi bi-plus-lg me-1"></i> Guardar
+              </button>
+              <!-- Botón LIMPIAR (gris) -->
+              <button class="btn btn-secondary fw-bold" style="border-radius:10px;"
+                      onclick="limpiarFormulario()">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TABLA DE REGISTROS -->
+        <div class="col-lg-8">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold" style="color:var(--azul-insu);">
+              <i class="bi bi-list-ul me-2"></i>Listado de Productos
+            </h5>
+            <span class="badge fs-6" style="background:var(--azul-insu);" id="contadorRegistros">
+              3 registros
+            </span>
+          </div>
+
+          <!-- Tabla Bootstrap responsive -->
+          <div class="table-responsive">
+            <table class="table tabla-insu table-hover align-middle" id="tablaProductos">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Producto</th>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpoTabla">
+                <!-- Fila 1 -->
+                <tr id="fila-1">
+                  <td><span class="badge" style="background:var(--azul-insu);">1</span></td>
+                  <td><strong>Guantes de Nitrilo</strong></td>
+                  <td><span class="badge bg-secondary">Protección</span></td>
+                  <td style="color:var(--verde-insu); font-weight:600;">$45.000</td>
+                  <td>200 unid.</td>
+                  <td>
+                    <!-- Botón EDITAR -->
+                    <button class="btn btn-sm btn-warning me-1" title="Editar"
+                            onclick="editarFila(1,'Guantes de Nitrilo','Protección personal',45000,200,'Caja x100, sin látex')">
+                      <i class="bi bi-pencil-fill"></i>
+                    </button>
+                    <!-- Botón ELIMINAR -->
+                    <button class="btn btn-sm btn-danger" title="Eliminar"
+                            onclick="eliminarFila(1)">
+                      <i class="bi bi-trash-fill"></i>
+                    </button>
+                  </td>
+                </tr>
+                <!-- Fila 2 -->
+                <tr id="fila-2">
+                  <td><span class="badge" style="background:var(--azul-insu);">2</span></td>
+                  <td><strong>Silla de Ruedas</strong></td>
+                  <td><span class="badge" style="background:var(--verde-insu);">Movilidad</span></td>
+                  <td style="color:var(--verde-insu); font-weight:600;">$380.000</td>
+                  <td>15 unid.</td>
+                  <td>
+                    <button class="btn btn-sm btn-warning me-1" title="Editar"
+                            onclick="editarFila(2,'Silla de Ruedas','Movilidad',380000,15,'Aluminio plegable')">
+                      <i class="bi bi-pencil-fill"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger" title="Eliminar"
+                            onclick="eliminarFila(2)">
+                      <i class="bi bi-trash-fill"></i>
+                    </button>
+                  </td>
+                </tr>
+                <!-- Fila 3 -->
+                <tr id="fila-3">
+                  <td><span class="badge" style="background:var(--azul-insu);">3</span></td>
+                  <td><strong>Termómetro Digital</strong></td>
+                  <td><span class="badge bg-warning text-dark">Diagnóstico</span></td>
+                  <td style="color:var(--verde-insu); font-weight:600;">$28.000</td>
+                  <td>80 unid.</td>
+                  <td>
+                    <button class="btn btn-sm btn-warning me-1" title="Editar"
+                            onclick="editarFila(3,'Termómetro Digital','Diagnóstico',28000,80,'LCD, 60 segundos')">
+                      <i class="bi bi-pencil-fill"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger" title="Eliminar"
+                            onclick="eliminarFila(3)">
+                      <i class="bi bi-trash-fill"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div><!-- fin table-responsive -->
+
+          <!-- Mensaje cuando la tabla está vacía -->
+          <div id="mensajeVacio" class="text-center py-4 d-none">
+            <i class="bi bi-inbox" style="font-size:3rem; color:#ccc;"></i>
+            <p class="text-muted mt-2">No hay productos registrados. ¡Agrega el primero!</p>
+          </div>
+
+        </div><!-- fin col tabla -->
+      </div><!-- fin row -->
+        
+      <!-- EXPLICACIÓN DE OPERACIONES -->
+      <div class="row g-3 mt-4">
+        <div class="col-12">
+          <h5 class="fw-bold" style="color:var(--azul-insu);">
+            <i class="bi bi-lightbulb-fill me-2"></i>¿Cómo funciona el CRUD?
+          </h5>
+        </div>
+        <div class="col-md-3">
+          <div class="card border-0 text-center p-3" style="background:rgba(93,191,46,0.1); border-radius:15px;">
+            <div style="font-size:2rem;">➕</div>
+            <strong style="color:var(--verde-insu);">CREATE (Crear)</strong>
+            <p class="small text-muted mt-1 mb-0">Llena el formulario y presiona "Guardar"</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card border-0 text-center p-3" style="background:rgba(26,127,212,0.1); border-radius:15px;">
+            <div style="font-size:2rem;">👁️</div>
+            <strong style="color:var(--azul-insu);">READ (Leer)</strong>
+            <p class="small text-muted mt-1 mb-0">Los datos aparecen en la tabla de la derecha</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card border-0 text-center p-3" style="background:rgba(255,193,7,0.15); border-radius:15px;">
+            <div style="font-size:2rem;">✏️</div>
+            <strong style="color:#856404;">UPDATE (Actualizar)</strong>
+            <p class="small text-muted mt-1 mb-0">Clic en el botón amarillo para editar</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card border-0 text-center p-3" style="background:rgba(220,53,69,0.1); border-radius:15px;">
+            <div style="font-size:2rem;">🗑️</div>
+            <strong style="color:#dc3545;">DELETE (Eliminar)</strong>
+            <p class="small text-muted mt-1 mb-0">Clic en el botón rojo para borrar el registro</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="footer-logo"><img src="../img/favicon.png" alt="InsuClick"></div>
+          <p>Tu marketplace confiable de insumos médicos</p>
+          <div class="redes-sociales mt-3">
+            <a href="#"><img src="../img/facebook.jpeg" alt="Facebook"></a>
+            <a href="#"><img src="../img/instagram (2).png" alt="Instagram"></a>
+            <a href="#"><img src="../img/WhatsApp_icon.png" alt="WhatsApp"></a>
+          </div>
+        </div>
+        
+        <div class="col-md-4">
+          <h5>Contáctanos</h5>
+          <p><i class="bi bi-envelope-fill me-2" style="color:var(--verde-insu);"></i>marioospina@cesde.net</p>
+          <p><i class="bi bi-envelope-fill me-2" style="color:var(--verde-insu);"></i>johnhernandez@cesde.net</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 InsuClick – Todos los derechos reservados - Proyecto universitario.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  
+
+</body>
+</html>
